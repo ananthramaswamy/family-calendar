@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: family-calendar
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # --factory: app.main:create_app builds the app from env vars at startup.
+    # No --proxy-headers: uvicorn would trust the client-supplied left-most X-Forwarded-For entry.
+    # The app reads the right-most entry itself (app/security.py:client_ip) for rate limiting.
+    startCommand: uvicorn app.main:create_app --factory --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true   # Render generates a random value; rotating it signs everyone out
+      - key: FAMILY_CALENDAR_ID
+        sync: false
+      - key: FAMILY_EMAILS
+        sync: false
+      - key: APP_BASE_URL
+        sync: false           # e.g. https://family-calendar.onrender.com (no trailing slash)

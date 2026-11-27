@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Sign in · Family Calendar{% endblock %}
+{% block body %}
+<main class="login">
+  <h1>Family Calendar</h1>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <a class="button primary" href="/login">Sign in with Google</a>
+  <p class="hint">Only family Google accounts can get in.</p>
+</main>
+{% endblock %}

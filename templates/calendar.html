@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Family Calendar{% endblock %}
+{% block head %}
+  <meta name="csrf-token" content="{{ csrf }}">
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.22/index.global.min.js" integrity="sha384-a9qx08ufzJ+0qbHzdqA+GYiSayQQB5BK2YGS/HQT9cxhQm+GhiXFj1ByVXa93ZRR" crossorigin="anonymous" defer></script>
+  <script src="/static/eventlib.js" defer></script>
+  <script src="/static/calendar.js" defer></script>
+{% endblock %}
+{% block body %}
+<div id="app" data-members='{{ members|tojson }}' data-me="{{ email }}">
+  <header class="topbar">
+    <h1>Family Calendar</h1>
+    <div class="topbar-actions">
+      <button type="button" id="new-event" class="button primary">+ New event</button>
+      <span class="who">{{ name }}</span>
+      <a class="button" href="/logout">Sign out</a>
+    </div>
+  </header>
+  <p id="banner" class="error" role="alert" hidden></p>
+  <main><div id="calendar"></div></main>
+
+  <dialog id="event-dialog" aria-labelledby="event-heading">
+    <form id="event-form" novalidate>
+      <h2 id="event-heading">New event</h2>
+      <label>Title
+        <input id="event-title" name="title" type="text" maxlength="200" required autocomplete="off">
+      </label>
+      <label class="check"><input id="event-all-day" type="checkbox"> All day</label>
+      <label>Starts
+        <input id="event-start" type="datetime-local" required>
+      </label>
+      <label>Ends
+        <input id="event-end" type="datetime-local" required>
+      </label>
+      <label>Location
+        <input id="event-location" type="text" maxlength="300" autocomplete="off">
+      </label>
+      <label>Notes
+        <textarea id="event-notes" rows="3" maxlength="5000"></textarea>
+      </label>
+      <fieldset>
+        <legend>Who's going</legend>
+        <div id="event-attendees"></div>
+      </fieldset>
+      <p id="event-creator" class="hint" hidden></p>
+      <p id="event-error" class="error" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" id="event-delete" class="button danger" hidden>Delete</button>
+        <span class="spacer"></span>
+        <button type="button" id="event-cancel" class="button">Cancel</button>
+        <button type="submit" id="event-save" class="button primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+</div>
+{% endblock %}
